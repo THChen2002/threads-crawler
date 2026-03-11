@@ -28,7 +28,9 @@ def main() -> None:
         state = context.storage_state()
         browser.close()
 
-    state_json = json.dumps(state, ensure_ascii=False)
+    # 只保留 cookies，去掉 origins（localStorage）以大幅縮小體積
+    slim_state = {"cookies": state.get("cookies", []), "origins": []}
+    state_json = json.dumps(slim_state, ensure_ascii=False)
     state_b64 = base64.b64encode(state_json.encode("utf-8")).decode("utf-8")
 
     # 寫入 .env
