@@ -452,7 +452,7 @@ KEYWORDS = [
 
 
 def main():
-    links = [f"https://www.threads.net/search/?q={keyword}" for keyword in KEYWORDS]
+    links = [f"https://www.threads.net/search/?q={keyword}&serp_type=default" for keyword in KEYWORDS]
 
     # 1. 爬蟲 + 時間篩選
     results = asyncio.run(scrape(links))
